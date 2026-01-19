@@ -1,0 +1,69 @@
+clear;
+
+t.start = clock;
+counter = 0;
+
+%ANN Parameters
+numSamp = 10000;
+eta = 0.05;
+numNeu = 6;
+
+%Initialization
+W = rand(numNeu,2);
+V = rand(1,numNeu);
+sumErr = 0;
+
+%Training
+index = [];
+MSE = [];
+for step = 1:numSamp
+    %feedfoward path
+    x = [2*rand() - 1; 1];
+    actFunc = W * x ;
+    decFunc = tanh(actFunc);
+    y.hat = V * decFunc;
+
+    %backpropagation
+    y.act = 2*x(1)^2 + 1;
+    error = y.act - y.hat;
+    V = V + eta*error*decFunc';
+    W = W + eta * error * V' .* [1 - decFunc] .* [1 + decFunc] * x';
+
+    sumErr = sumErr + 0.5*error^2;
+    index(step) = step;
+    MSE(step) = sumErr / step;
+
+end
+
+%testing 
+count = 0;
+for testIn = -1:0.001:1
+    count  = count + 1;
+    x      = [testIn ; 1];
+    actFunc= W * x;
+    decFunc= tanh(actFunc);
+
+    out.est(count) = V * decFunc;
+    out.act(count) = 2 * testIn^2 + 1;
+    inp(count)     = testIn;
+
+
+end    
+fugure;
+
+subplot(1,2,1);
+plot(index, MSE, 'LineWidth', 1.5);
+xlabel('Iteration Step');
+ylabel('MSE');
+title('Mean Squared Error vs Iteration');
+grid on;
+
+% 2) Input X vs real and estimated output
+subplot(1,2,2);
+plot(inp, out.act, 'b', 'LineWidth', 1.5); hold on;
+plot(inp, out.est, 'r--', 'LineWidth', 1.5);
+xlabel('Input x');
+ylabel('Output');
+title('Real vs Estimated Output');
+legend('Real output', 'Estimated output', 'Location', 'Best');
+grid on;
