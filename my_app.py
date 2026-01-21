@@ -45,7 +45,6 @@ st.markdown("""
 ✔ Training-consistent preprocessing  
 ✔ Out-of-domain detection  
 ✔ Stable predictions  
-✔ Side-by-side comparison  
 """)
 
 # =================================================
@@ -165,7 +164,7 @@ else:
             )
             comparison[f"{lbl}_Predicted"] = pred_df[f"{lbl}_Predicted"]
 
-        st.subheader("Actual vs Predicted (Side-by-Side)")
+        st.subheader("Actual vs Predicted Parameters")
         st.dataframe(comparison.round(6), use_container_width=True)
 
         st.download_button(
